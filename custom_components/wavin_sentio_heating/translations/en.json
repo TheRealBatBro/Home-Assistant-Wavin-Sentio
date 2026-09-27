@@ -1,0 +1,110 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Wavin Sentio login",
+        "description": "Log in with the account you use in the Wavin Sentio app.",
+        "data": {
+          "email": "Email",
+          "password": "Password"
+        }
+      },
+      "device": {
+        "title": "Choose controller",
+        "description": "The account has more than one Sentio controller. Choose the one to add; add the integration again for the others.",
+        "data": {
+          "device_name": "Controller"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Log in again",
+        "description": "Wavin Sentio rejected the saved login for {name}. Enter the account password again.",
+        "data": {
+          "email": "Email",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Wrong email or password.",
+      "cannot_connect": "Could not reach the Wavin Sentio cloud. Try again later.",
+      "unknown": "Unexpected error, see the log.",
+      "device_missing": "This account does not have access to the controller any more."
+    },
+    "abort": {
+      "already_configured": "All controllers on this account are already added.",
+      "no_devices": "No supported Sentio controllers on this account. The controller must be connected to the internet and added in the Wavin Sentio app.",
+      "reauth_successful": "The login was updated."
+    }
+  },
+  "entity": {
+    "climate": {
+      "room": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "eco": "Eco",
+              "comfort": "Comfort",
+              "extra_comfort": "Extra comfort",
+              "vacation": "Vacation"
+            }
+          }
+        }
+      }
+    },
+    "datetime": {
+      "vacation_until": {
+        "name": "Vacation until"
+      }
+    },
+    "select": {
+      "lock_mode": {
+        "name": "Thermostat lock",
+        "state": {
+          "unlocked": "Unlocked",
+          "locked": "Locked",
+          "hotel": "Hotel mode"
+        }
+      }
+    },
+    "sensor": {
+      "floor_temperature": {
+        "name": "Floor temperature"
+      },
+      "dehumidifier_state": {
+        "name": "Dehumidifier state"
+      },
+      "outdoor_temperature": {
+        "name": "Outdoor temperature"
+      },
+      "outdoor_temperature_n": {
+        "name": "Outdoor temperature {id}"
+      },
+      "last_heartbeat": {
+        "name": "Last heartbeat"
+      }
+    },
+    "switch": {
+      "standby": {
+        "name": "Standby"
+      },
+      "vacation": {
+        "name": "Vacation"
+      }
+    }
+  },
+  "exceptions": {
+    "standby_active": {
+      "message": "The controller is in standby. Turn standby off first."
+    },
+    "vacation_not_active": {
+      "message": "Turn on vacation mode on the controller first."
+    },
+    "preset_unavailable": {
+      "message": "This room has no such preset for the current heating/cooling mode."
+    },
+    "hvac_mode_unavailable": {
+      "message": "The controller does not support this mode."
+    }
+  }
+}

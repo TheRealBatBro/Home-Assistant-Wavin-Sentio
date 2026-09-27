@@ -1,0 +1,14 @@
+{
+  "domain": "wavin_sentio_heating",
+  "name": "Wavin Sentio Heating",
+  "codeowners": [
+    "@TheRealBatBro"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/TheRealBatBro/Home-Assistant-Wavin-Sentio",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/TheRealBatBro/Home-Assistant-Wavin-Sentio/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

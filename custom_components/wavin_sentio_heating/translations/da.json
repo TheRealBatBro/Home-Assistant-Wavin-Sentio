@@ -1,0 +1,110 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Wavin Sentio login",
+        "description": "Log ind med den konto, du bruger i Wavin Sentio-appen.",
+        "data": {
+          "email": "E-mail",
+          "password": "Adgangskode"
+        }
+      },
+      "device": {
+        "title": "Vælg styring",
+        "description": "Kontoen har mere end én Sentio-styring. Vælg den, der skal tilføjes; tilføj integrationen igen for de andre.",
+        "data": {
+          "device_name": "Styring"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Log ind igen",
+        "description": "Wavin Sentio afviste det gemte login for {name}. Indtast adgangskoden igen.",
+        "data": {
+          "email": "E-mail",
+          "password": "Adgangskode"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Forkert e-mail eller adgangskode.",
+      "cannot_connect": "Kunne ikke få forbindelse til Wavin Sentio. Prøv igen senere.",
+      "unknown": "Uventet fejl, se loggen.",
+      "device_missing": "Kontoen har ikke længere adgang til denne styring."
+    },
+    "abort": {
+      "already_configured": "Alle styringer på kontoen er allerede tilføjet.",
+      "no_devices": "Ingen understøttede Sentio-styringer på kontoen. Styringen skal være på internettet og tilføjet i Wavin Sentio-appen.",
+      "reauth_successful": "Login er opdateret."
+    }
+  },
+  "entity": {
+    "climate": {
+      "room": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "eco": "Eco",
+              "comfort": "Komfort",
+              "extra_comfort": "Ekstra komfort",
+              "vacation": "Ferie"
+            }
+          }
+        }
+      }
+    },
+    "datetime": {
+      "vacation_until": {
+        "name": "Ferie til"
+      }
+    },
+    "select": {
+      "lock_mode": {
+        "name": "Termostatlås",
+        "state": {
+          "unlocked": "Ulåst",
+          "locked": "Låst",
+          "hotel": "Hoteltilstand"
+        }
+      }
+    },
+    "sensor": {
+      "floor_temperature": {
+        "name": "Gulvtemperatur"
+      },
+      "dehumidifier_state": {
+        "name": "Affugter"
+      },
+      "outdoor_temperature": {
+        "name": "Udetemperatur"
+      },
+      "outdoor_temperature_n": {
+        "name": "Udetemperatur {id}"
+      },
+      "last_heartbeat": {
+        "name": "Sidst set"
+      }
+    },
+    "switch": {
+      "standby": {
+        "name": "Standby"
+      },
+      "vacation": {
+        "name": "Ferie"
+      }
+    }
+  },
+  "exceptions": {
+    "standby_active": {
+      "message": "Styringen er i standby. Slå standby fra først."
+    },
+    "vacation_not_active": {
+      "message": "Slå ferietilstand til på styringen først."
+    },
+    "preset_unavailable": {
+      "message": "Rummet har ikke denne forindstilling i den aktuelle varme/køle-tilstand."
+    },
+    "hvac_mode_unavailable": {
+      "message": "Styringen understøtter ikke denne tilstand."
+    }
+  }
+}
