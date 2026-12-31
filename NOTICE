@@ -2,3 +2,6 @@ This project is a rewrite of djerik/wavinsentio-ha (https://github.com/djerik/wa
 by Tobias Laursen. The way the Wavin Sentio cloud is called (login, endpoints, config
 messages) comes from his MIT-licensed wavinsentio library (https://github.com/djerik/wavinsentio).
 The Home Assistant integration code was written from scratch in 2026 by TheRealBatBro.
+
+Portions (Wavin Sentio cloud protocol) copyright (c) 2021 Tobias Laursen,
+used under the MIT License. Its permission notice and disclaimer are the ones in LICENSE.
