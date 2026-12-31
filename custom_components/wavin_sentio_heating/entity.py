@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
@@ -10,15 +12,16 @@ from .const import DOMAIN, MANUFACTURER, MODEL
 from .coordinator import WavinCoordinator
 
 
-def controller_info(device: Device) -> DeviceInfo:
-    return DeviceInfo(
-        identifiers={(DOMAIN, device.name)},
-        name=device.title,
-        manufacturer=MANUFACTURER,
-        model=MODEL,
-        serial_number=device.serial_number,
-        sw_version=device.firmware,
-    )
+def controller_info(device: Device) -> dict[str, Any]:
+    """Fields of the controller device, for DeviceInfo and the device registry alike."""
+    return {
+        "identifiers": {(DOMAIN, device.name)},
+        "name": device.title,
+        "manufacturer": MANUFACTURER,
+        "model": MODEL,
+        "serial_number": device.serial_number,
+        "sw_version": device.firmware,
+    }
 
 
 class WavinEntity(CoordinatorEntity[WavinCoordinator]):
@@ -29,7 +32,7 @@ class WavinEntity(CoordinatorEntity[WavinCoordinator]):
     def __init__(self, coordinator: WavinCoordinator, key: str) -> None:
         super().__init__(coordinator)
         self._attr_unique_id = f"{coordinator.device_name}_{key}"
-        self._attr_device_info = controller_info(coordinator.data)
+        self._attr_device_info = DeviceInfo(**controller_info(coordinator.data))
 
     @property
     def device(self) -> Device:

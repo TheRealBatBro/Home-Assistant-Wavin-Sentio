@@ -16,6 +16,7 @@ from homeassistant.helpers import device_registry as dr, entity_registry as er
 from pytest_homeassistant_custom_component.common import async_fire_time_changed
 
 from custom_components.wavin_sentio_heating.api import DEVICE_SERVICE
+from custom_components.wavin_sentio_heating.climate import WavinRoomClimate
 from custom_components.wavin_sentio_heating.const import DOMAIN, UPDATE_INTERVAL
 from custom_components.wavin_sentio_heating.diagnostics import async_get_config_entry_diagnostics
 
@@ -55,6 +56,14 @@ async def test_setup_creates_entities(hass, setup_integration):
     assert hass.states.get("switch.hjemme_vacation").state == STATE_OFF
     assert hass.states.get("datetime.hjemme_vacation_until").state == STATE_UNKNOWN
     assert hass.states.get("select.stue_thermostat_lock").state == "unlocked"
+
+
+async def test_no_deprecated_apis(hass, setup_integration, caplog):
+    messages = [r.getMessage() for r in caplog.get_records("setup") + caplog.records]
+    assert not [m for m in messages if "deprecated" in m or "will stop working" in m]
+    # Home Assistant warns about these only once, when the class is first loaded.
+    old = {"_attr_temperature_unit", "temperature_unit", "current_temperature", "target_temperature"}
+    assert old.isdisjoint(vars(WavinRoomClimate))
 
 
 def _device(hass, entry, identifier):

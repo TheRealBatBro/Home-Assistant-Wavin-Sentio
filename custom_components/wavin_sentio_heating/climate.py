@@ -46,12 +46,32 @@ def _error(key: str) -> ServiceValidationError:
     return ServiceValidationError(translation_domain=DOMAIN, translation_key=key)
 
 
-class WavinRoomClimate(WavinRoomEntity, ClimateEntity):
+if hasattr(ClimateEntity, "native_temperature_unit"):
+    _ClimateBase = ClimateEntity
+else:
+
+    class _ClimateBase(ClimateEntity):
+        """Home Assistant before 2026.11 only knows the names without native_."""
+
+        @property
+        def temperature_unit(self) -> str:
+            return self._attr_native_temperature_unit
+
+        @property
+        def current_temperature(self) -> float | None:
+            return self.native_current_temperature
+
+        @property
+        def target_temperature(self) -> float | None:
+            return self.native_target_temperature
+
+
+class WavinRoomClimate(WavinRoomEntity, _ClimateBase):
     """A room thermostat."""
 
     _attr_name = None
     _attr_translation_key = "room"
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_target_temperature_step = 0.5
     _attr_preset_modes = [*PRESETS, PRESET_VACATION]
     _attr_supported_features = (
@@ -62,7 +82,7 @@ class WavinRoomClimate(WavinRoomEntity, ClimateEntity):
         super().__init__(coordinator, room, "climate")
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         return self.room.air_temperature if self.room else None
 
     @property
@@ -70,7 +90,7 @@ class WavinRoomClimate(WavinRoomEntity, ClimateEntity):
         return self.room.humidity if self.room else None
 
     @property
-    def target_temperature(self) -> float | None:
+    def native_target_temperature(self) -> float | None:
         return self.room.setpoint if self.room else None
 
     @property
