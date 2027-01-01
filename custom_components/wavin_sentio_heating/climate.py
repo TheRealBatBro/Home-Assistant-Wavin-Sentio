@@ -155,7 +155,7 @@ class WavinRoomClimate(WavinRoomEntity, _ClimateBase):
             "air_temperature": room.air_temperature,
         }
         if "dehumidifierState" in room.raw:
-            attrs["dehumidifier_state"] = room.raw["dehumidifierState"]
+            attrs["dehumidifier_state"] = room.dehumidifier_state
         return attrs
 
     def _check_writable(self) -> None:

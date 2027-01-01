@@ -72,7 +72,12 @@
         "name": "Floor temperature"
       },
       "dehumidifier_state": {
-        "name": "Dehumidifier state"
+        "name": "Dehumidifier state",
+        "state": {
+          "off": "Off",
+          "idle": "Idle",
+          "on": "On"
+        }
       },
       "outdoor_temperature": {
         "name": "Outdoor temperature"

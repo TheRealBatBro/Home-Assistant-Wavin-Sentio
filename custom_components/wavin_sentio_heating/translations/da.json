@@ -72,7 +72,12 @@
         "name": "Gulvtemperatur"
       },
       "dehumidifier_state": {
-        "name": "Affugter"
+        "name": "Affugter",
+        "state": {
+          "off": "Fra",
+          "idle": "Inaktiv",
+          "on": "Til"
+        }
       },
       "outdoor_temperature": {
         "name": "Udetemperatur"

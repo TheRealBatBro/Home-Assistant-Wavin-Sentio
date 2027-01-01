@@ -140,6 +140,15 @@ class Room:
         return self.raw.get("temperatureState")
 
     @property
+    def dehumidifier_state(self) -> str | None:
+        """Readable state: "DEHUMIDIFIER_STATE_OFF" becomes "off"."""
+        state = self.raw.get("dehumidifierState")
+        if not isinstance(state, str):
+            return None
+        state = state.removeprefix("DEHUMIDIFIER_STATE_").lower()
+        return None if state in ("", "unspecified") else state
+
+    @property
     def presets(self) -> list[Preset]:
         return [
             Preset(p.get("type", ""), p.get("hcMode", ""), _float(p.get("setpointTemperature")))

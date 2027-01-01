@@ -71,6 +71,7 @@ DEVICE = {
                     "vacationMode": "VACATION_MODE_OFF",
                     "lockMode": "LOCK_MODE_UNLOCKED",
                     "temperatureState": "TEMPERATURE_STATE_HEATING",
+                    "dehumidifierState": "DEHUMIDIFIER_STATE_OFF",
                     "temperaturePresets": _presets(18, 21.5, 23),
                     "availableMetrics": [
                         {

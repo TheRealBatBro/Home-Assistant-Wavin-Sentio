@@ -52,6 +52,11 @@ async def test_setup_creates_entities(hass, setup_integration):
     assert hass.states.get("sensor.room_2_floor_temperature") is None
     assert hass.states.get("sensor.room_2_humidity") is None
 
+    # The cloud's constant without its prefix, and only for rooms that report it.
+    assert hass.states.get("sensor.stue_dehumidifier_state").state == "off"
+    assert stue.attributes["dehumidifier_state"] == "off"
+    assert hass.states.get("sensor.room_2_dehumidifier_state") is None
+
     assert hass.states.get("sensor.hjemme_outdoor_temperature").state == "7.5"
     assert hass.states.get("sensor.hjemme_last_heartbeat").state == "2026-09-27T10:00:00+00:00"
     assert hass.states.get("switch.hjemme_standby").state == STATE_OFF

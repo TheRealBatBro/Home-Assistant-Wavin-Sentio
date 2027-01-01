@@ -10,6 +10,7 @@ from custom_components.wavin_sentio_heating.api import (
     DEVICE_SERVICE,
     SIGN_IN_URL,
     Device,
+    Room,
     WavinAuthError,
     WavinConnectionError,
     WavinSentioClient,
@@ -126,3 +127,18 @@ def test_optimistic_patch_merges_rooms():
     patched = device.with_config({"vacationSettings": {"vacationMode": "VACATION_MODE_ON"}})
     assert patched.vacation_mode == "VACATION_MODE_ON"
     assert patched.sentio["vacationSettings"]["vacationModeUntil"] == ""
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("DEHUMIDIFIER_STATE_OFF", "off"),
+        ("DEHUMIDIFIER_STATE_IDLE", "idle"),
+        ("SOMETHING_NEW", "something_new"),
+        ("DEHUMIDIFIER_STATE_UNSPECIFIED", None),
+        ("", None),
+        (None, None),
+    ],
+)
+def test_dehumidifier_state(raw, expected):
+    assert Room(1, "Room 1", {"dehumidifierState": raw}).dehumidifier_state == expected

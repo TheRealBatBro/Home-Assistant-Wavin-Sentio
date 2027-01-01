@@ -59,7 +59,7 @@ ROOM_SENSORS = (
         translation_key="dehumidifier_state",
         raw_key="dehumidifierState",
         entity_category=EntityCategory.DIAGNOSTIC,
-        value=lambda r: r.raw.get("dehumidifierState"),
+        value=lambda r: r.dehumidifier_state,
     ),
 )
 
