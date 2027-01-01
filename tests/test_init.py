@@ -1,5 +1,7 @@
 """Setup, entities and actions inside Home Assistant."""
 
+import json
+
 from freezegun.api import FrozenDateTimeFactory
 import pytest
 from homeassistant.components.climate import (
@@ -231,3 +233,14 @@ async def test_diagnostics_redacts(hass, setup_integration):
     assert diag["entry"]["email"] == "**REDACTED**"
     assert diag["device"]["serialNumber"] == "**REDACTED**"
     assert diag["device"]["lastConfig"]["sentio"]["rooms"][0]["airTemperature"] == 21.3
+    # Nothing that identifies the home, wherever in the payload it appears.
+    dump = json.dumps(diag, ensure_ascii=False)
+    for private in (
+        DEVICE_NAME, "Hjemme", "Stue", "Testvej", "12.345678", "98.765432", "test-place-id",
+        "user@example.com", "123456789", "ABCDEF",
+    ):
+        assert private not in dump
+    # Still useful for support.
+    room = diag["device"]["lastConfig"]["sentio"]["rooms"][0]
+    assert room["title"] == "Room 1"
+    assert room["availableMetrics"][0]["metricType"] == "METRIC_TYPE_HUMIDITY_PERCENTAGE"

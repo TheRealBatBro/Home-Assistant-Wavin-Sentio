@@ -40,6 +40,12 @@ DEVICE = {
     "firmwareAvailable": "18.3.1",
     "type": "DEVICE_TYPE_SENTIO",
     "lastHeartbeat": "2026-09-27T10:00:00.123Z",
+    "locationData": {
+        "location": "Testvej 1, Testby",
+        "latitude": 12.345678,
+        "longitude": 98.765432,
+        "googlePlaceId": "test-place-id",
+    },
     "lastConfig": {
         "name": DEVICE_NAME,
         "timestamp": "2026-09-27T10:00:00Z",
@@ -66,6 +72,12 @@ DEVICE = {
                     "lockMode": "LOCK_MODE_UNLOCKED",
                     "temperatureState": "TEMPERATURE_STATE_HEATING",
                     "temperaturePresets": _presets(18, 21.5, 23),
+                    "availableMetrics": [
+                        {
+                            "resourceName": f"{DEVICE_NAME}/room/11",
+                            "metricType": "METRIC_TYPE_HUMIDITY_PERCENTAGE",
+                        }
+                    ],
                 },
                 {
                     # A thermostat without floor probe or humidity sensor.

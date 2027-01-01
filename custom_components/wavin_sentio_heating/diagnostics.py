@@ -8,6 +8,7 @@ from homeassistant.components.diagnostics import async_redact_data
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
 from homeassistant.core import HomeAssistant
 
+from .const import CONF_DEVICE_NAME
 from .coordinator import WavinConfigEntry
 
 TO_REDACT = {
@@ -18,6 +19,15 @@ TO_REDACT = {
     "macAddress",
     "ipAddress",
     "users",
+    # Where the house is: coordinates, place id and address.
+    "locationData",
+    # Names the user chose, often a street address or a person. The default
+    # "title" stays, so rooms can still be told apart.
+    "titlePersonalized",
+    # The controller's cloud id, which is also part of every metric's resource name.
+    CONF_DEVICE_NAME,
+    "name",
+    "resourceName",
 }
 
 
